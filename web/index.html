@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tugnaw: how cold is it up there?</title>
+  <meta name="description" content="Zip up a jacket from Cagayan de Oro to the top of Mt. Kitanglad and see how cold it gets, what to wear, and whether it will rain.">
+  <meta property="og:title" content="Tugnaw: how cold is it up there?">
+  <meta property="og:description" content="A mountain forecast on a zipper.">
+  <meta name="theme-color" content="#bfe9ef">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <style>
+    html, body { margin: 0; height: 100%; background: #bfe9ef; }
+    #wait { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 18px; font: 700 18px system-ui, sans-serif; color: #3b0a24; }
+    #wait i { width: 12px; height: 132px; border-radius: 4px; background: repeating-linear-gradient(#fff6e6 0 4px, #3b0a24 4px 8px); position: relative; }
+    #wait i::after { content: ""; position: absolute; left: -9px; bottom: 0; width: 24px; height: 46px; border: 3px solid #3b0a24; border-radius: 13px; background: #e81c6c; animation: zip 1.1s ease-in-out infinite alternate; }
+    @keyframes zip { to { bottom: 80px; } }
+    @media (prefers-reduced-motion: reduce) { #wait i::after { animation: none; } }
+  </style>
+</head>
+<body>
+  <div id="wait" role="status"><i></i><span>Zipping up</span></div>
+  <script>
+    setTimeout(() => {
+      const w = document.querySelector('#wait span');
+      if (w) w.innerHTML = 'The signal is slow. <a href="" style="color:inherit">Try again</a>';
+    }, 25000);
+    addEventListener('flutter-first-frame', () => document.getElementById('wait')?.remove());</script>
+  <script src="flutter_bootstrap.js" async></script>
+  <noscript>Tugnaw needs JavaScript to draw the forecast.</noscript>
+</body>
+</html>

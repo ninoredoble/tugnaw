@@ -1,53 +1,38 @@
-# ClimaPocket
+# Tugnaw
 
-A design study for a phone weather screen, built as a web prototype. It explores one idea: forecast by **elevation** instead of by town.
+How cold is it up there? Pull the zipper from Cagayan de Oro (9 m) up to the summit of Mt. Kitanglad (2,899 m) and see the temperature, what to wear, and whether rain is likely, for 5 am, noon or 9 pm over the next seven days.
 
-Drag a pin up a mountain slope, scrub through the day, and the temperature, cloud, humidity, rain chance and wind change with where you are and what time it is. The sky, the page tint and the chart follow the same two controls.
+*Tugnaw* is Cebuano for cold.
 
-**This is an interactive browser study.** It is not an Android app, not a forecast, and not a production system. Every number is sample data produced by a few written rules.
+**[Open it in your browser](https://ninoredoble.github.io/tugnaw/)**
 
-## What it is not
+![A man in a pink puffer jacket zipped up to the summit: 8 degrees at 5 am on Mt. Kitanglad](docs/preview.png)
 
-- Not an Android app. There is no Kotlin, Jetpack Compose, Room database or backend.
-- Not connected to any sensor, station or weather service, and it makes no network requests for weather.
-- Not safe to plan spraying, harvest or travel with.
-- Place names (Carmen, Maramag, Malaybalay, Claveria) are real towns in Northern Mindanao, but their elevations are approximate and the slope between them is a schematic, not a survey line.
+Built with Flutter. The same code runs on Android and in the browser.
 
-## How the numbers are made
+## How it works
 
-The rules sit at the top of `app.js`:
+- One request to [Open-Meteo](https://open-meteo.com/) brings hourly forecasts for every place on the zipper. Each place's height is sent with it, because forecast grids flatten mountain peaks.
+- Between two places, the app estimates in a straight line from the nearest ones above and below.
+- The advice uses the feels-like temperature, not the plain one. The rules are in `lib/wear.dart`.
+- The last forecast is saved on the device and shown with its age when there is no signal.
+- You can search for any town or peak in the Philippines and add it to the zipper.
+- The person and the jacket are drawn in code. The quilting is painted once and then clipped as the zip moves, so dragging stays smooth.
 
-| Rule | Value |
-|---|---|
-| Air temperature at the coast | an invented day curve, 22.5 °C at 02:30 to 30.5 °C at 14:30 |
-| Cooling with height | 6.5 °C per km, the usual average |
-| Coastal dew point | fixed at 21.5 °C (invented) |
-| Cloud base | about 125 m for each °C between temperature and dew point, so the deck rises through the morning and sinks at night |
-| Cloud depth | 300 m plus up to 500 m in the afternoon (invented) |
-| Rain chance | peaks around 15:30 and grows with height (invented curve) |
-| Wind | a made-up afternoon breeze that strengthens with height |
+## Limits
 
-The "dry stretch" shown under the chart is the longest daylight run with a rain chance under 25% and no cloud at that height.
+This is a model forecast, not a reading from a weather station, and an exposed summit can be colder. Do not use it to decide whether a climb is safe: check [PAGASA](https://www.pagasa.dost.gov.ph/) and your guide.
 
-## Running it
-
-Plain HTML, CSS and JavaScript, no build step. Open `index.html`, or serve the folder:
+## Run it
 
 ```sh
-python3 -m http.server
+flutter pub get
+flutter test
+flutter run -d chrome   # or an Android device
 ```
 
-It is deployed as a static site on GitHub Pages.
-
-## Accessibility
-
-Both controls are native range inputs, so they work with touch, mouse and arrow keys, and announce their value. With `prefers-reduced-motion` the entrance animations, falling rain, "Play the day" button and eased transitions are switched off.
+It replaces ClimaPocket, an earlier study with sample data, which is still in this repository's history.
 
 ## Credits
 
-- Typeface: Bricolage Grotesque, SIL Open Font License 1.1, self-hosted in `fonts/`.
-- No licence file is included in this repository yet.
-
-## History
-
-An earlier version of this repository described itself as an Android agrometeorology system. It was never that; this rewrite replaces it with what the project actually is. The repository name still carries the old claim. A more accurate name would be `climapocket-study` or `slope-forecast-study`.
+Weather data by [Open-Meteo.com](https://open-meteo.com/), CC BY 4.0. Typefaces: Bagel Fat One and Gabarito, both under the SIL Open Font License (`fonts/`).
